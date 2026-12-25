@@ -26,5 +26,5 @@ The site runs on GitHub Pages from the `main` branch. Every push to `main` updat
 ## Credits
 
 - Photos are from [Unsplash](https://unsplash.com/license). Each photographer is named on the page and in `js/wallpapers.js`.
-- The logo (`favicon.svg` and `apple-touch-icon.png`) is a sun rising from mountains, drawn for this project.
+- The logo (`favicon.svg` and `apple-touch-icon.png`) is a sun with a frosted glass circle over its lower third, drawn for this project.
 - Typeface: [Host Grotesk](https://github.com/Element-Type/HostGrotesk), from Google Fonts, under the SIL Open Font License (`fonts/OFL.txt`).
