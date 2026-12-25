@@ -26,5 +26,5 @@ The site runs on GitHub Pages from the `main` branch. Every push to `main` updat
 ## Credits
 
 - Photos are from [Unsplash](https://unsplash.com/license). Each photographer is named on the page and in `js/wallpapers.js`.
-- The logo (`favicon.svg` and `apple-touch-icon.png`) is the two Ds of Daily Dose, a frosted glass one over a sun-coloured one, drawn for this project.
+- The logo (`favicon.svg` and `apple-touch-icon.png`) is a D in the colours of a rising sun, drawn for this project.
 - Typeface: the system typeface of the device, which is San Francisco on Apple devices. There are no font files in this repository.
