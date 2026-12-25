@@ -85,6 +85,7 @@ body {
   justify-content: center;
   padding: var(--edge);
   text-align: center;
+  overflow-x: clip; /* the blur behind the quote is wider than a phone */
 }
 
 .clock {
@@ -95,6 +96,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Kept above the quote, so that the blur behind the quote never touches them. */
+.clock,
+.greeting {
+  position: relative;
+  z-index: 1;
+}
+
 .greeting {
   font-size: var(--greeting-size);
   font-weight: 500;
@@ -103,16 +111,34 @@ body {
 }
 
 .quote {
-  width: min(100%, 44rem);
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: min(100%, 44rem);
   margin-top: clamp(1.5rem, 4vmin, 2.75rem);
   text-shadow: 0 0 1rem rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.6);
+}
+
+/* A soft dark blur behind the quote. It fades out on every side, so it
+   keeps the text readable on any photo without looking like a box. */
+.quote::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3.5rem -6rem;
+  background: rgb(0 0 0 / 0.3);
+  backdrop-filter: blur(12px);
+  mask-image:
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.15) 2rem, rgb(0 0 0 / 0.8) 5.5rem, #000 7.5rem calc(100% - 7.5rem), rgb(0 0 0 / 0.8) calc(100% - 5.5rem), rgb(0 0 0 / 0.15) calc(100% - 2rem), transparent),
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.15) 1rem, rgb(0 0 0 / 0.85) 3.25rem, #000 4rem calc(100% - 4rem), rgb(0 0 0 / 0.85) calc(100% - 3.25rem), rgb(0 0 0 / 0.15) calc(100% - 1rem), transparent);
+  mask-composite: intersect;
 }
 
 .quote-line {
   /* Leaves room on both sides for the copy button. */
   padding: 0 2rem;
   font-size: var(--quote-size);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   text-wrap: balance;
 }
@@ -127,7 +153,7 @@ body {
   position: relative;
   width: 2.75rem;
   height: 2.75rem;
-  margin: -0.75rem -3rem -0.75rem 0;
+  margin: -0.75rem -2.75rem -0.75rem 0;
   padding: 0.625rem;
   border: 0;
   border-radius: 0.625rem;
@@ -191,6 +217,7 @@ body {
 
 .quote figcaption {
   margin-top: 0.375rem;
+  font-weight: 500;
   font-size: 1rem;
 }
 
