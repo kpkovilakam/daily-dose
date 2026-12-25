@@ -26,5 +26,5 @@ The site runs on GitHub Pages from the `main` branch. Every push to `main` updat
 ## Credits
 
 - Photos are from [Unsplash](https://unsplash.com/license). Each photographer is named on the page and in `js/wallpapers.js`.
-- The logo (`favicon.svg` and `apple-touch-icon.png`) is a D in the colours of a rising sun, drawn for this project.
+- The logo (`favicon.svg` and `apple-touch-icon.png`) is a D in the colours of a rising sun, drawn for this project. The browser tab version has a transparent background. The phone home screen version keeps a cream one, because iPhones fill transparent icons with black.
 - Typeface: the system typeface of the device, which is San Francisco on Apple devices. There are no font files in this repository.
