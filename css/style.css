@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "Anek Latin";
+  src: url("../fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anek Latin";
+  src: url("../fonts/anek-latin-ext.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0100-02FF, U+1E00-1EFF;
+}
+
+/* Change the look of the page from here. */
+:root {
+  --font: "Anek Latin", system-ui, sans-serif;
+  --text: #fff;
+  --text-soft: rgb(255 255 255 / 0.82);
+  --backdrop: #1d2b2e;
+  --edge: clamp(1.25rem, 2.5vw, 2.25rem);
+
+  --clock-size: clamp(6rem, 17vmin + 2vw, 13rem);
+  --greeting-size: clamp(1.75rem, 4vmin + 0.8vw, 3.5rem);
+  --quote-size: clamp(1.125rem, 0.9rem + 0.55vw, 1.5rem);
+  --small-size: 0.9375rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+  background: var(--backdrop);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--text);
+  font-family: var(--font);
+  text-shadow: 0 0 1.5rem rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+/* Wallpaper */
+
+.wallpaper,
+.shade {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wallpaper {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.wallpaper.is-ready {
+  opacity: 1;
+}
+
+/* Darkens the photo just enough for white text to stay readable. */
+.shade {
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.52) 18%, transparent 46%),
+    radial-gradient(ellipse 60% 45% at 50% 46%, rgb(0 0 0 / 0.36), transparent),
+    rgb(0 0 0 / 0.14);
+}
+
+/* Time and greeting */
+
+.centre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--edge);
+  text-align: center;
+}
+
+.clock {
+  font-size: var(--clock-size);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.greeting {
+  font-size: var(--greeting-size);
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Place name on the left, quote in the middle */
+
+.bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 38rem) 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  padding: 0 var(--edge) max(var(--edge), env(safe-area-inset-bottom));
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--small-size);
+  line-height: 1.4;
+}
+
+.place-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.credit {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.credit:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.credit:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.quote {
+  text-align: center;
+}
+
+.quote blockquote {
+  font-size: var(--quote-size);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.quote figcaption {
+  margin-top: 0.25rem;
+  color: var(--text-soft);
+  font-size: var(--small-size);
+}
+
+noscript {
+  position: fixed;
+  inset: 40% 1rem auto;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .bottom {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .quote {
+    order: -1;
+  }
+
+  .place {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper {
+    transition: none;
+  }
+}

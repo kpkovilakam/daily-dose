@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Dose</title>
+  <meta name="description" content="The time, a greeting, a place in India and a quote, new every day.">
+  <meta name="theme-color" content="#1d2b2e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img class="wallpaper" id="wallpaper" alt="">
+  <div class="shade"></div>
+
+  <main class="centre">
+    <time class="clock" id="clock"></time>
+    <h1 class="greeting" id="greeting"></h1>
+  </main>
+
+  <footer class="bottom">
+    <p class="place">
+      <span class="place-name" id="place-name"></span>
+      <a class="credit" id="credit" target="_blank" rel="noopener"></a>
+    </p>
+    <figure class="quote">
+      <blockquote id="quote-text"></blockquote>
+      <figcaption id="quote-author"></figcaption>
+    </figure>
+  </footer>
+
+  <noscript>Daily Dose needs JavaScript to show the time and today's picture.</noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/wallpapers.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
