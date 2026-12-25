@@ -27,4 +27,4 @@ The site runs on GitHub Pages from the `main` branch. Every push to `main` updat
 
 - Photos are from [Unsplash](https://unsplash.com/license). Each photographer is named on the page and in `js/wallpapers.js`.
 - The logo (`favicon.svg` and `apple-touch-icon.png`) is a sun rising from mountains, drawn for this project.
-- The font is [Anek Latin](https://github.com/EkType/Anek), under the SIL Open Font License (`fonts/OFL.txt`).
+- The page asks for Gilroy first, which shows on a computer that has it installed. Gilroy is a paid font, so its files are not in this repository. Everyone else sees [Urbanist](https://github.com/coreyhu/Urbanist), under the SIL Open Font License (`fonts/OFL.txt`).
