@@ -26,4 +26,5 @@ The site runs on GitHub Pages from the `main` branch. Every push to `main` updat
 ## Credits
 
 - Photos are from [Unsplash](https://unsplash.com/license). Each photographer is named on the page and in `js/wallpapers.js`.
+- The logo (`favicon.svg` and `apple-touch-icon.png`) is a sun rising from mountains, drawn for this project.
 - The font is [Anek Latin](https://github.com/EkType/Anek), under the SIL Open Font License (`fonts/OFL.txt`).

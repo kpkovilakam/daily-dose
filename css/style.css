@@ -34,10 +34,12 @@
 
 html {
   height: 100%;
+  overflow: auto;
   background: var(--backdrop);
 }
 
 body {
+  overflow: clip; /* the glow behind the quote can be wider than a phone */
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
@@ -85,7 +87,6 @@ body {
   justify-content: center;
   padding: var(--edge);
   text-align: center;
-  overflow-x: clip; /* the blur behind the quote is wider than a phone */
 }
 
 .clock {
@@ -119,19 +120,28 @@ body {
   text-shadow: 0 0 1rem rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.6);
 }
 
-/* A soft dark blur behind the quote. It fades out on every side, so it
-   keeps the text readable on any photo without looking like a box. */
-.quote::before {
+/* Two soft ovals behind the quote: a wide dark glow, and a smaller blur that
+   calms busy detail. Both fade in many small steps, so no edge can be seen. */
+.quote::before,
+.quote::after {
+  --fade:
+    #000 0%, rgb(0 0 0 / 0.97) 15%, rgb(0 0 0 / 0.87) 28%, rgb(0 0 0 / 0.68) 40%,
+    rgb(0 0 0 / 0.46) 52%, rgb(0 0 0 / 0.26) 64%, rgb(0 0 0 / 0.11) 76%,
+    rgb(0 0 0 / 0.03) 88%, transparent 100%;
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -3.5rem -6rem;
-  background: rgb(0 0 0 / 0.3);
-  backdrop-filter: blur(12px);
-  mask-image:
-    linear-gradient(to right, transparent, rgb(0 0 0 / 0.15) 2rem, rgb(0 0 0 / 0.8) 5.5rem, #000 7.5rem calc(100% - 7.5rem), rgb(0 0 0 / 0.8) calc(100% - 5.5rem), rgb(0 0 0 / 0.15) calc(100% - 2rem), transparent),
-    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.15) 1rem, rgb(0 0 0 / 0.85) 3.25rem, #000 4rem calc(100% - 4rem), rgb(0 0 0 / 0.85) calc(100% - 3.25rem), rgb(0 0 0 / 0.15) calc(100% - 1rem), transparent);
-  mask-composite: intersect;
+  mask-image: radial-gradient(closest-side, var(--fade));
+}
+
+.quote::before {
+  inset: -12rem -22rem;
+  background: rgb(0 0 0 / 0.42);
+}
+
+.quote::after {
+  inset: -5rem -12rem;
+  backdrop-filter: blur(6px);
 }
 
 .quote-line {

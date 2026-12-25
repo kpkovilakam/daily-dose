@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1f4a4f"/><circle cx="16" cy="18" r="6" fill="#f4b53f"/><path d="M4 22h24v6H4z" fill="#1f4a4f"/><path d="M5 22.5h22" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Daily Dose</title>
+  <defs>
+    <linearGradient id="sun" x1="0" y1="12" x2="0" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffcb3d"/>
+      <stop offset="0.5" stop-color="#ff8a3c"/>
+      <stop offset="1" stop-color="#e33d6c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#fffaf2"/>
+  <circle cx="32" cy="37" r="25" fill="url(#sun)"/>
+  <!-- The mountains are the gap left in the sun. -->
+  <path fill="#fffaf2" d="M7 59L18.5 45Q21.5 42 24.5 45L30.5 51L38.5 40.5Q42 36 45.5 40.5L57 57L50 62.5H14Z"/>
+</svg>
