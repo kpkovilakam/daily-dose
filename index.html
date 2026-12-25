@@ -17,7 +17,14 @@
     <time class="clock" id="clock"></time>
     <h1 class="greeting" id="greeting"></h1>
     <figure class="quote">
-      <blockquote id="quote-text"></blockquote>
+      <div class="quote-line">
+        <blockquote id="quote-text"></blockquote>
+        <button class="copy" id="copy-quote" type="button" aria-label="Copy quote" title="Copy quote">
+          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15A1.5 1.5 0 0 1 4 13.5v-7A2.5 2.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5"/></svg>
+          <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          <span class="copy-status" id="copy-status" role="status"></span>
+        </button>
+      </div>
       <figcaption id="quote-author"></figcaption>
     </figure>
   </main>

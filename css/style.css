@@ -103,16 +103,90 @@ body {
 }
 
 .quote {
-  max-width: 44rem;
+  width: min(100%, 44rem);
   margin-top: clamp(1.5rem, 4vmin, 2.75rem);
   text-shadow: 0 0 1rem rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.6);
 }
 
-.quote blockquote {
+.quote-line {
+  /* Leaves room on both sides for the copy button. */
+  padding: 0 2rem;
   font-size: var(--quote-size);
   font-weight: 500;
   line-height: 1.4;
   text-wrap: balance;
+}
+
+.quote blockquote {
+  display: inline;
+}
+
+/* The negative margin lets the button hang after the last word,
+   so the quote itself stays centred. */
+.copy {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.75rem -3rem -0.75rem 0;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  color: inherit;
+  vertical-align: middle;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.copy:hover,
+.copy.is-copied {
+  opacity: 1;
+}
+
+.copy:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.copy:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--text);
+}
+
+.copy svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+}
+
+.copy .icon-done,
+.copy.is-copied .icon-copy {
+  display: none;
+}
+
+.copy.is-copied .icon-done {
+  display: block;
+}
+
+.copy-status {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.8);
+  font: 500 0.875rem/1.4 var(--font);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.copy-status:empty {
+  display: none;
 }
 
 .quote figcaption {

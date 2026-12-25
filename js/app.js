@@ -44,6 +44,31 @@ function showQuote(quote) {
   byId("quote-author").textContent = quote.author;
 }
 
+let copyTimer;
+
+async function copyQuote() {
+  const button = byId("copy-quote");
+  const text = `${byId("quote-text").textContent}\n— ${byId("quote-author").textContent}`;
+  let copied = true;
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    copied = false;
+  }
+
+  button.classList.toggle("is-copied", copied);
+  byId("copy-status").textContent = copied ? "Copied" : "Couldn’t copy";
+
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {
+    button.classList.remove("is-copied");
+    byId("copy-status").textContent = "";
+  }, 2000);
+}
+
+byId("copy-quote").addEventListener("click", copyQuote);
+
 let shownDay;
 
 function update() {
